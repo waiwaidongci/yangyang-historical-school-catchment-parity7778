@@ -192,3 +192,93 @@ Content-Type: application/json
 {
   "scope": "poplar-neighborhood"
 }
+
+###
+
+# 12. 登记待核申请：同日同址两单只算一户
+POST {{base}}/v1/actions/record-verification-ticket
+Content-Type: application/json
+
+{
+  "ticket": "desk-2026-0812-01",
+  "scope": "poplar-neighborhood",
+  "street": "BASIN STREET",
+  "number": 14,
+  "day": "2026-08-12",
+  "period": "2026-08"
+}
+
+###
+
+# 13. 同一户的第二张单：state=duplicate，duplicate_of 指向首单
+POST {{base}}/v1/actions/record-verification-ticket
+Content-Type: application/json
+
+{
+  "ticket": "desk-2026-0812-02",
+  "scope": "poplar-neighborhood",
+  "street": "BASIN STREET",
+  "number": 14,
+  "day": "2026-08-12",
+  "period": "2026-08"
+}
+
+###
+
+# 14. 凭单号回读登记数字或退件原因
+POST {{base}}/v1/actions/read-verification-ticket
+Content-Type: application/json
+
+{
+  "ticket": "desk-2026-0812-02"
+}
+
+###
+
+# 15. 发布 2026-08 期待核公报
+POST {{base}}/v1/actions/publish-pending-bulletin
+Content-Type: application/json
+
+{
+  "scope": "poplar-neighborhood",
+  "period": "2026-08"
+}
+
+###
+
+# 16. 晚到申请：day 属原期，received 为晚到日，登记时自动补刊
+POST {{base}}/v1/actions/record-verification-ticket
+Content-Type: application/json
+
+{
+  "ticket": "desk-late-01",
+  "scope": "poplar-neighborhood",
+  "street": "BASIN STREET",
+  "number": 18,
+  "day": "2026-08-20",
+  "received": "2026-12-04",
+  "period": "2026-08"
+}
+
+###
+
+# 17. 显式补刊：expected_revision 必须是当前期号
+POST {{base}}/v1/actions/supplement-pending-bulletin
+Content-Type: application/json
+
+{
+  "scope": "poplar-neighborhood",
+  "period": "2026-08",
+  "expected_revision": 1
+}
+
+###
+
+# 18. 回读公报：不填 revision 即最新一期
+POST {{base}}/v1/actions/read-pending-bulletin
+Content-Type: application/json
+
+{
+  "scope": "poplar-neighborhood",
+  "period": "2026-08"
+}

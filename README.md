@@ -47,6 +47,8 @@ service/             业务服务包
     projection.py      Fold deliveries into versioned source indexes with per-entity revision fences.
     semantics.py       Reconstruct address catchments from date windows and parity-aware coverage lines.
     verify.py          Compute coverage checks from the durable read model and compare successive reports.
+    bulletin.py        Count pending households once per day and address and release
+                       disclosure-safe period bulletins with late supplements.
     workflow.py        Expose publication, integrity checking, and contextual reading-room actions.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
 fixtures/            演示步骤及可复用业务示例输入
@@ -58,6 +60,13 @@ requirements.txt     依赖清单
 pyproject.toml       Python 版本及项目元数据
 Makefile             test、demo 和 run 快捷命令
 ```
+
+## 待核户数公报
+
+`record-verification-ticket`、`publish-pending-bulletin`、`supplement-pending-bulletin`、
+`read-pending-bulletin`、`read-verification-ticket` 与 `list-verification-tickets` 处理柜台待核名单：
+同日同址两单只算一户，公报刊出全区户数与按街道、学校分列的本期新归户，一两户的格子不印数字，
+晚到申请归原期并安全补刊。规则见[业务说明](DOMAIN.md)，步骤见[端到端演示](docs/SCENARIO.md)。
 
 ## 操作资料
 

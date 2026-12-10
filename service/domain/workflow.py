@@ -1,5 +1,5 @@
 """Expose publication, integrity checking, and contextual reading-room actions."""
-from . import intake, locator, projection, semantics, verify
+from . import bulletin, intake, locator, projection, semantics, verify
 
 
 def configure(db):
@@ -7,6 +7,7 @@ def configure(db):
     projection.setup(db)
     verify.setup(db)
     locator.setup(db)
+    bulletin.setup(db)
 
 
 ACTIONS = {
@@ -36,6 +37,13 @@ ACTIONS = {
     'open-repair-case': verify.open_case,
     'resolve-repair-case': verify.finish_case,
     'track-recurring-findings': verify.recurring_issues,
+    'record-verification-ticket': bulletin.register,
+    'read-verification-ticket': bulletin.read_ticket,
+    'publish-pending-bulletin': bulletin.publish,
+    'supplement-pending-bulletin': bulletin.supplement,
+    'read-pending-bulletin': bulletin.read_bulletin,
+    'list-verification-tickets': bulletin.tickets,
 }
 
-REPLAY_ACTIONS = set()
+# A ticket is accepted exactly once; retry replays its recorded answer or reason.
+REPLAY_ACTIONS = {'record-verification-ticket'}

@@ -19,3 +19,19 @@
 | 13 | `replay-reading-trace` | `changed`、`outcome` |
 | 14 | `resolve-repair-case` | `status`、`report` |
 | 15 | `review-reading-trace` | `review_sequence` |
+
+## 待核户数公报演示
+
+在已跑完上表、或另起一份 `stage-catchment-register` 之后，依次执行：
+
+| 步骤 | 动作 | 核对字段或状态 |
+| --- | --- | --- |
+| A | `record-verification-ticket` | `state=registered`、`counted=true`、`household_number=1` |
+| B | `record-verification-ticket`（同日同址新单号） | `state=duplicate`、`reason=duplicate_household`、`duplicate_of` |
+| C | `read-verification-ticket` | `state`、`reason`、`period`、`street_publication` |
+| D | `publish-pending-bulletin` | `total`、`district_total`、`street_table`、`school_table` |
+| E | `record-verification-ticket`（`day` 属原期、`received` 晚到） | `late=true`、`supplement.published` |
+| F | `supplement-pending-bulletin` | `revision`、`reprinted` 或 `no_new_households` |
+| G | `read-pending-bulletin` | 最新一期或指定 `revision` |
+
+步骤 B 的户数不增加；步骤 D 的 `total` 与 `district_total` 照登原始户数，街道表或学校表在只有一两户时以 `suppressed` 隐去数字，整表不能安全发布时为 `withheld`。步骤 E 的晚到单按 `day` 月份归原期，补刊的 `total` 只含上次公报之后新到的户数，`reprinted` 原样重印此前各期。
